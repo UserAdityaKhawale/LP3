@@ -1,0 +1,102 @@
+a. Write a program in solidity to create Student data. Use the following
+constructs: Structures · Arrays · Fallback
+Deploy this as a smart contract on Ethereum and Observe the
+transaction fee and Gas values
+
+
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract Student {
+
+    // Structure to store student details
+    struct StudentData {
+        uint id;
+        string name;
+        uint rollNo;
+        uint marks;
+    }
+
+    // Array to store student records
+    StudentData[] public students;
+
+    // Event for fallback function
+    event FallbackCalled(address caller, bytes data);
+
+    // Add student details
+    function addStudent(
+        uint _id,
+        string memory _name,
+        uint _rollNo,
+        uint _marks
+    ) public {
+        students.push(
+            StudentData(_id, _name, _rollNo, _marks)
+        );
+    }
+
+    // Get student details
+    function getStudent(uint index)
+        public
+        view
+        returns (uint, string memory, uint, uint)
+    {
+        StudentData memory s = students[index];
+
+        return (s.id, s.name, s.rollNo, s.marks);
+    }
+
+    // Get total number of students
+    function getStudentCount() public view returns (uint) {
+        return students.length;
+    }
+
+    // Fallback function
+    fallback() external {
+        emit FallbackCalled(msg.sender, msg.data);
+    }
+}
+
+
+
+
+b. Write a program to implement Huffman Encoding using a greedy
+strategy.
+
+
+import heapq
+
+def huffman(chars, freq):
+    h = [(f, c) for c, f in zip(chars, freq)]
+    heapq.heapify(h)
+
+    while len(h) > 1:
+        a = heapq.heappop(h)
+        b = heapq.heappop(h)
+
+        new_node = (a[0] + b[0], (a[1], b[1]))
+        heapq.heappush(h, new_node)
+
+    def code(tree, c=""):
+        if isinstance(tree, str):
+            print(tree, ":", c if c else "0")
+        else:
+            code(tree[1][0], c + "0")
+            code(tree[1][1], c + "1")
+
+    code(h[0][1])
+    return h[0]
+
+
+n = int(input("Enter number of characters: "))
+chars = input("Enter characters: ").split()
+freq = list(map(int, input("Enter frequencies: ").split()))
+
+tree = huffman(chars, freq)
+
+print("Huffman Tree:", tree)
+print("Time Complexity: O(n log n)")
+print("Space Complexity: O(n)")
+
+
+

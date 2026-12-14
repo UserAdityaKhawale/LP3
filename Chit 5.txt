@@ -1,0 +1,125 @@
+a. Write a program in solidity to create Student data.
+Use the following constructs:
+· Structures · Arrays · Fallback Deploy this as smart contract on
+Ethereum and Observe the transaction fee and Gas values
+
+
+
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract Student {
+
+    // Structure to store student details
+    struct StudentData {
+        uint id;
+        string name;
+        uint rollNo;
+        uint marks;
+    }
+
+    // Array to store student records
+    StudentData[] public students;
+
+    // Event for fallback function
+    event FallbackCalled(address caller, bytes data);
+
+    // Add student details
+    function addStudent(
+        uint _id,
+        string memory _name,
+        uint _rollNo,
+        uint _marks
+    ) public {
+        students.push(
+            StudentData(_id, _name, _rollNo, _marks)
+        );
+    }
+
+    // Get student details
+    function getStudent(uint index)
+        public
+        view
+        returns (uint, string memory, uint, uint)
+    {
+        StudentData memory s = students[index];
+
+        return (s.id, s.name, s.rollNo, s.marks);
+    }
+
+    // Get total number of students
+    function getStudentCount() public view returns (uint) {
+        return students.length;
+    }
+
+    // Fallback function
+    fallback() external {
+        emit FallbackCalled(msg.sender, msg.data);
+    }
+}
+
+
+
+
+
+
+b. Design n-Queens matrix having first Queen placed. Use backtracking
+to place remaining Queens to generate the final n-queen‘s matrix
+
+
+
+def solveNQueens(n):
+    col = set()
+    posDiag = set()
+    negDiag = set()
+
+    res = []
+
+    board = [['.' for _ in range(n)] for _ in range(n)]
+
+    def backtrack(r):
+        if r == n:
+            res.append([''.join(row) for row in board])
+            return
+
+        for c in range(n):
+            if c in col or (r+c) in posDiag or (r-c) in negDiag:
+                continue
+
+            col.add(c)
+            posDiag.add(r+c)
+            negDiag.add(r-c)
+
+            board[r][c] = 'Q'
+
+            backtrack(r+1)
+
+            col.remove(c)
+            posDiag.remove(r+c)
+            negDiag.remove(r-c)
+
+            board[r][c] = '.'
+
+    backtrack(0)
+
+    return res
+
+
+def printSolutions(boards):
+    i = 1
+
+    for board in boards:
+        print(f"Solution {i}:")
+
+        for row in board:
+            print(' '.join(row))
+
+        print()
+        i += 1
+
+
+if __name__ == "__main__":
+    boards = solveNQueens(4)
+    printSolutions(boards)
+
+

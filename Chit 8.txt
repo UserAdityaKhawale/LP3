@@ -1,0 +1,95 @@
+a.Write a program to display employee details (Id, Name, salary,
+joining date) using structure. Deploy this as smart contract on Ethereum
+and Observe the transaction fee and Gas values.
+
+
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract Employee {
+
+    // Structure to store employee details
+    struct EmployeeData {
+        uint id;
+        string name;
+        uint salary;
+        string joiningDate;
+    }
+
+    // Store employee details
+    EmployeeData public employee;
+
+    // Function to set employee details
+    function setEmployee(
+        uint _id,
+        string memory _name,
+        uint _salary,
+        string memory _joiningDate
+    ) public {
+        employee = EmployeeData(
+            _id,
+            _name,
+            _salary,
+            _joiningDate
+        );
+    }
+
+    // Function to display employee details
+    function getEmployee()
+        public
+        view
+        returns (uint, string memory, uint, string memory)
+    {
+        return (
+            employee.id,
+            employee.name,
+            employee.salary,
+            employee.joiningDate
+        );
+    }
+}
+
+
+
+
+b. Write a program non-recursive and recursive program to calculate
+Fibonacci numbers and analyze their time and space complexity
+
+
+def fibonacci_non_recursive(n):
+    if n == 0:
+        return 0
+
+    a = 0
+    b = 1
+
+    for i in range(1, n):
+        c = a + b
+        a = b
+        b = c
+
+    return b
+
+
+def fibonacci_recursive(n):
+    if n <= 1:
+        return n
+
+    return fibonacci_recursive(n - 1) + fibonacci_recursive(n - 2)
+
+
+n = int(input("Enter the value of n: "))
+
+result1 = fibonacci_non_recursive(n)
+
+print("\nNon-Recursive Method")
+print("Fibonacci number:", result1)
+print("Time Complexity: O(n)")
+print("Space Complexity: O(1)")
+
+result2 = fibonacci_recursive(n)
+
+print("\nRecursive Method")
+print("Fibonacci number:", result2)
+print("Time Complexity: O(2^n)")
+print("Space Complexity: O(n)")

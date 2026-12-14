@@ -1,0 +1,162 @@
+a. Predict the price of the Uber ride from a given pickup
+point to the agreed drop-off location.
+Perform following tasks:
+1. Pre-process the dataset.
+2. Identify outliers.
+3. Check the correlation.
+4. Implement linear regression and random forest regression
+models.
+5. Evaluate the models and compare their respective scores like R2,
+RMSE, etc.
+Dataset link:
+https://www.kaggle.com/datasets/yasserh/uber-fares-dataset
+
+
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = pd.read_csv("uber.csv")
+
+df.head()
+
+df.info()
+
+df.isnull().sum()
+
+df = df.dropna()
+
+df.columns
+
+df.duplicated().sum()
+
+np.int64(0)
+
+df = df.drop_duplicates()
+
+df.describe()
+
+df = df[df['fare_amount'] > 0]
+
+sns.boxplot(x=df['fare_amount'])
+
+plt.show()
+
+Q1 = df['fare_amount'].quantile(0.25)
+Q3 = df['fare_amount'].quantile(0.75)
+IQR = Q3 - Q1
+df = df[(df['fare_amount'] >= Q1 - 1.5*IQR) &
+ (df['fare_amount'] <= Q3 + 1.5*IQR)]
+
+from math import radians, sin, cos, sqrt, atan2
+def distance(lat1, lon1, lat2, lon2):
+ R = 6371
+ dlat = radians(lat2-lat1)
+ dlon = radians(lon2-lon1)
+ a = sin(dlat/2)**2 + cos(radians(lat1))*cos(radians(lat2))*sin(dlon/2)**2
+ return R * 2 * atan2(sqrt(a), sqrt(1-a))
+df['distance'] = df.apply(
+ lambda x: distance(x['pickup_latitude'], x['pickup_longitude'],
+ x['dropoff_latitude'], x['dropoff_longitude']), axis=1
+)
+
+df[['distance']].describe()
+
+df.corr(numeric_only=True)
+
+sns.heatmap(df.corr(numeric_only=True), annot=True)
+plt.show()
+
+X = df[['distance']]
+y = df['fare_amount']
+
+from sklearn.model_selection import train_test_split
+X_train, X_test, y_train, y_test = train_test_split(
+ X, y, test_size=0.2, random_state=42
+)
+
+from sklearn.linear_model import LinearRegression
+lr = LinearRegression()
+lr.fit(X_train, y_train)
+
+y_pred_lr = lr.predict(X_test)
+
+from sklearn.metrics import r2_score, mean_squared_error, mean_absolute_error
+import numpy as np
+print("R2:", r2_score(y_test, y_pred_lr))
+print("RMSE:", np.sqrt(mean_squared_error(y_test, y_pred_lr)))
+print("MAE:", mean_absolute_error(y_test, y_pred_lr))
+
+
+from sklearn.ensemble import RandomForestRegressor
+rf = RandomForestRegressor(n_estimators=20, random_state=42, n_jobs=-1)
+rf.fit(X_train, y_train)
+
+
+y_pred_rf = rf.predict(X_test)
+
+print("R2:", r2_score(y_test, y_pred_rf))
+print("RMSE:", np.sqrt(mean_squared_error(y_test, y_pred_rf)))
+print("MAE:", mean_absolute_error(y_test, y_pred_rf))
+
+
+print("Linear Regression R2:", r2_score(y_test, y_pred_lr))
+print("Random Forest R2:", r2_score(y_test, y_pred_rf))
+
+
+print("Linear Regression")
+print("R2:", r2_score(y_test, y_pred_lr))
+print("RMSE:", np.sqrt(mean_squared_error(y_test, y_pred_lr)))
+print("MAE:", mean_absolute_error(y_test, y_pred_lr))
+print("\nRandom Forest")
+print("R2:", r2_score(y_test, y_pred_rf))
+print("RMSE:", np.sqrt(mean_squared_error(y_test, y_pred_rf)))
+print("MAE:", mean_absolute_error(y_test, y_pred_rf))
+
+
+
+
+
+b. Write a program non-recursive and recursive program to
+calculate Fibonacci numbers and analyze their time and space
+complexity.
+
+def fibonacci_non_recursive(n):
+    if n == 0:
+        return 0
+
+    a = 0
+    b = 1
+
+    for i in range(1, n):
+        c = a + b
+        a = b
+        b = c
+
+    return b
+
+
+def fibonacci_recursive(n):
+    if n <= 1:
+        return n
+
+    return fibonacci_recursive(n - 1) + fibonacci_recursive(n - 2)
+
+
+n = int(input("Enter the value of n: "))
+
+result1 = fibonacci_non_recursive(n)
+
+print("\nNon-Recursive Method")
+print("Fibonacci number:", result1)
+print("Time Complexity: O(n)")
+print("Space Complexity: O(1)")
+
+result2 = fibonacci_recursive(n)
+
+print("\nRecursive Method")
+print("Fibonacci number:", result2)
+print("Time Complexity: O(2^n)")
+print("Space Complexity: O(n)")

@@ -1,0 +1,91 @@
+a. Implement Gradient Descent Algorithm to find the local
+minima of a function. For example, find the local minima of
+the function y=(x+3)² starting from the point x=2.
+
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+def f(x):
+ return (x + 3)**2
+
+def gradient(x):
+ return 2 * (x + 3)
+x = 2
+
+learning_rate = 0.1
+iterations = 20
+
+for i in range(iterations):
+ x = x - learning_rate * gradient(x)
+print("Local minimum x =", x)
+print("Minimum value =", f(x))
+
+x_values = np.linspace(-6, 2, 100)
+y_values = f(x_values)
+plt.plot(x_values, y_values)
+plt.xlabel("x")
+plt.ylabel("y")
+plt.title("Gradient Descent")
+plt.show()
+
+
+
+
+b. Write a program in solidity to create Student data.
+Use the following constructs:
+· Structures · Arrays · Fallback
+
+
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract Student {
+
+    // Structure to store student details
+    struct StudentData {
+        uint id;
+        string name;
+        uint rollNo;
+        uint marks;
+    }
+
+    // Array to store student records
+    StudentData[] public students;
+
+    // Event for fallback function
+    event FallbackCalled(address caller, bytes data);
+
+    // Add student details
+    function addStudent(
+        uint _id,
+        string memory _name,
+        uint _rollNo,
+        uint _marks
+    ) public {
+        students.push(
+            StudentData(_id, _name, _rollNo, _marks)
+        );
+    }
+
+    // Get student details
+    function getStudent(uint index)
+        public
+        view
+        returns (uint, string memory, uint, uint)
+    {
+        StudentData memory s = students[index];
+
+        return (s.id, s.name, s.rollNo, s.marks);
+    }
+
+    // Get total number of students
+    function getStudentCount() public view returns (uint) {
+        return students.length;
+    }
+
+    // Fallback function
+    fallback() external {
+        emit FallbackCalled(msg.sender, msg.data);
+    }
+}

@@ -1,0 +1,112 @@
+a. Write a program in solidity to create Student data.
+Use the following constructs:
+· Structures · Arrays · Fallback
+Deploy this as smart contract on Ethereum and Observe the transaction
+fee and Gas values
+
+
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract Student {
+
+    // Structure to store student details
+    struct StudentData {
+        uint id;
+        string name;
+        uint rollNo;
+        uint marks;
+    }
+
+    // Array to store student records
+    StudentData[] public students;
+
+    // Event for fallback function
+    event FallbackCalled(address caller, bytes data);
+
+    // Add student details
+    function addStudent(
+        uint _id,
+        string memory _name,
+        uint _rollNo,
+        uint _marks
+    ) public {
+        students.push(
+            StudentData(_id, _name, _rollNo, _marks)
+        );
+    }
+
+    // Get student details
+    function getStudent(uint index)
+        public
+        view
+        returns (uint, string memory, uint, uint)
+    {
+        StudentData memory s = students[index];
+
+        return (s.id, s.name, s.rollNo, s.marks);
+    }
+
+    // Get total number of students
+    function getStudentCount() public view returns (uint) {
+        return students.length;
+    }
+
+    // Fallback function
+    fallback() external {
+        emit FallbackCalled(msg.sender, msg.data);
+    }
+}
+
+
+
+
+
+
+
+
+b. Write a program to solve a fractional Knapsack problem
+using a greedy method
+
+
+def fractional_knapsack(weights, values, capacity):
+    items = []
+
+    for i in range(len(weights)):
+        ratio = values[i] / weights[i]
+        items.append((ratio, weights[i], values[i]))
+
+    items.sort(reverse=True)
+
+    total = 0
+
+    for ratio, weight, value in items:
+        if capacity >= weight:
+            capacity -= weight
+            total += value
+        else:
+            total += ratio * capacity
+            break
+
+    return total
+
+
+n = int(input("Enter number of items: "))
+
+weights = []
+values = []
+
+for i in range(n):
+    w = float(input("Enter weight of item " + str(i + 1) + ": "))
+    v = float(input("Enter value of item " + str(i + 1) + ": "))
+
+    weights.append(w)
+    values.append(v)
+
+capacity = float(input("Enter knapsack capacity: "))
+
+result = fractional_knapsack(weights, values, capacity)
+
+print("Maximum value:", result)
+print("Time Complexity: O(n log n)")
+print("Space Complexity: O(n)")
